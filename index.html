@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="এস আর শপ - স্টাইলিশ জামাকাপড়, জুতা ও অফার। বিকাশে পেমেন্ট করে অর্ডার করুন।">
+    <title>এস আর শপ - SR Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo" aria-label="এস আর শপ হোমপেজ">
+                <span class="js-logo">এস আর শপ</span><span class="logo-sub js-tagline">SR Shop</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="মেন্যু খুলুন" aria-expanded="false" aria-controls="mainMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul id="mainMenu">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#products">জামাকাপড়</a></li>
+                <li><a href="#products">জুতা</a></li>
+                <li><a href="#products">অফার</a></li>
+                <li><a href="#order">অর্ডার</a></li>
+                <li><a href="#download">গাইড</a></li>
+                <li><button class="admin-link" id="adminBtn" type="button">🔒 অ্যাডমিন</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- হিরো স্লাইডার (অ্যাডমিন থেকে ছবি/টেক্সট বদলানো যায়) -->
+        <section class="hero-slider" id="home" aria-label="অফার স্লাইডার" tabindex="0">
+            <div id="slidesHost"></div>
+            <button class="slider-arrow prev" id="prevBtn" type="button" aria-label="আগের স্লাইড">&#10094;</button>
+            <button class="slider-arrow next" id="nextBtn" type="button" aria-label="পরের স্লাইড">&#10095;</button>
+            <div class="dots" id="dots" role="tablist" aria-label="স্লাইড নির্বাচন"></div>
+        </section>
+
+        <!-- পণ্য -->
+        <section class="products" id="products">
+            <div class="container">
+                <span class="section-label">আমাদের সংগ্রহ</span>
+                <h2>জনপ্রিয় পণ্যসমূহ</h2>
+                <p class="section-sub">মানসম্মত পণ্য, সাশ্রয়ী দাম আর দ্রুত ডেলিভারি।</p>
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </section>
+
+        <!-- অর্ডারের ধাপ -->
+        <section class="order-steps" id="order">
+            <div class="container">
+                <span class="section-label">সহজ অর্ডার</span>
+                <h2>কীভাবে অর্ডার করবেন?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-no">১</span>
+                        <h3>অর্ডার ফর্ম পূরণ করুন</h3>
+                        <p>পণ্য, সাইজ ও ঠিকানা দিয়ে ফর্মটি জমা দিন।</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-no">২</span>
+                        <h3>বিকাশে পেমেন্ট</h3>
+                        <p>Personal Send Money করুন: <strong class="js-bkash">01676604205</strong></p>
+                    </div>
+                    <div class="step">
+                        <span class="step-no">৩</span>
+                        <h3>ডেলিভারি নিন</h3>
+                        <p>পেমেন্ট কনফার্ম হলেই পণ্য পাঠানো হবে।</p>
+                    </div>
+                </div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCg_46OIfjOkU6tec7b19G4fC9XjQhopZ1GtjGmWDktkh2eg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn-center js-order-link">এখনই অর্ডার করুন</a>
+            </div>
+        </section>
+
+        <!-- ডাউনলোড গাইড -->
+        <section class="download-section" id="download">
+            <div class="container">
+                <span class="section-label">ডাউনলোড</span>
+                <h2>সেটআপ গাইড</h2>
+                <div class="download-card">
+                    <div class="pdf-icon" aria-hidden="true">PDF</div>
+                    <div class="download-info">
+                        <h3 class="js-guide-title">FreeLLMAPI-OmniRoute Setup Guide</h3>
+                        <p class="js-guide-note">সেটআপের সম্পূর্ণ নির্দেশিকা · ১.৫ MB · PDF ফাইল</p>
+                    </div>
+                    <a href="FreeLLMAPI-OmniRoute_Setup-Guide.pdf" download="FreeLLMAPI-OmniRoute_Setup-Guide.pdf" class="download-btn js-guide-link">ডাউনলোড করুন</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== অ্যাডমিন প্যানেল ===== -->
+        <section class="admin-panel" id="adminPanel" hidden>
+            <div class="container">
+                <div class="admin-head">
+                    <div>
+                        <span class="section-label">শুধু আপনার জন্য</span>
+                        <h2>অ্যাডমিন প্যানেল</h2>
+                        <p class="admin-hint">এখান থেকে ছবি, দাম, টেক্সট আর লিংক বদলান — সাথে সাথে সাইটে দেখা যাবে।</p>
+                    </div>
+                    <button class="btn-close" id="closeAdmin" type="button">✕ বন্ধ করুন</button>
+                </div>
+
+                <div class="admin-tabs" role="tablist">
+                    <button class="admin-tab active" data-tab="tab-site" type="button">সাইট</button>
+                    <button class="admin-tab" data-tab="tab-slides" type="button">স্লাইডার ছবি</button>
+                    <button class="admin-tab" data-tab="tab-products" type="button">পণ্য</button>
+                    <button class="admin-tab" data-tab="tab-more" type="button">গাইড ও অন্যান্য</button>
+                </div>
+
+                <div class="admin-tab-content active" id="tab-site">
+                    <div class="form-grid" id="siteFields"></div>
+                </div>
+                <div class="admin-tab-content" id="tab-slides">
+                    <div id="slidesFields" class="edit-list"></div>
+                    <button class="add-btn" data-action="add-slide" type="button">+ নতুন স্লাইড যোগ করুন</button>
+                </div>
+                <div class="admin-tab-content" id="tab-products">
+                    <div id="productsFields" class="edit-list"></div>
+                    <button class="add-btn" data-action="add-product" type="button">+ নতুন পণ্য যোগ করুন</button>
+                </div>
+                <div class="admin-tab-content" id="tab-more">
+                    <div class="form-grid" id="guideFields"></div>
+                    <div class="backup-box">
+                        <h3>ব্যাকআপ ও রিসেট</h3>
+                        <p>ফোন বদলালে বা ডাটা মুছে গেলে JSON ফাইল ব্যাকআপ রাখুন।</p>
+                        <div class="btn-row">
+                            <button class="small-btn" id="exportBtn" type="button">⬇ JSON এক্সপোর্ট</button>
+                            <label class="small-btn file-label">⬆ JSON ইম্পোর্ট<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+                            <button class="small-btn danger" id="resetBtn" type="button">🔄 ডিফল্টে ফিরিয়ে আনুন</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <button class="btn" id="saveBtn" type="button">✓ সেভ করুন</button>
+                    <button class="small-btn" id="previewBtn" type="button">👁 সাইট দেখুন</button>
+                    <span class="save-status" id="saveStatus">স্বয়ংক্রিয়ভাবেও সেভ হয়</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-logo js-logo">এস আর শপ</div>
+                <p class="js-footer-text">আপনার বিশ্বস্ত অনলাইন ফ্যাশন শপ।</p>
+            </div>
+            <div>
+                <h4>যোগাযোগ</h4>
+                <p>বিকাশ (Personal): <strong class="js-bkash">01676604205</strong></p>
+                <a href="tel:01676604205" class="footer-link js-tel">কল করুন</a>
+            </div>
+        </div>
+        <p class="copyright js-copyright">&copy; ২০২৬ এস আর শপ (SR Shop)। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- লগইন মডাল -->
+    <div class="modal" id="loginModal" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <h2 id="loginTitle">🔒 অ্যাডমিন লগইন</h2>
+            <p>পাসওয়ার্ড দিয়ে অ্যাডমিন প্যানেল খুলুন।</p>
+            <label for="passwordInput">পাসওয়ার্ড</label>
+            <input type="password" id="passwordInput" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">
+            <p class="error-text" id="loginError"></p>
+            <div class="btn-row">
+                <button class="btn" id="loginSubmit" type="button">ঢুকে যান</button>
+                <button class="small-btn" id="loginCancel" type="button">বাতিল</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ডাটা মডাল (এক্সপোর্ট/কপি) -->
+    <div class="modal" id="dataModal" hidden>
+        <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
+            <h2 id="dataTitle">ব্যাকআপ ডাটা</h2>
+            <p>নিচের টেক্সট কপি করে ফাইলে সেভ করে রাখুন।</p>
+            <textarea id="dataText" rows="10" readonly></textarea>
+            <div class="btn-row">
+                <button class="btn" id="copyDataBtn" type="button">কপি করুন</button>
+                <button class="small-btn" id="dataCancel" type="button">বন্ধ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
